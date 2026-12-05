@@ -3,6 +3,7 @@ import Menu from './components/Menu'
 import PostForm from './components/PostForm'
 import Post from './components/Post'
 import Footer from './components/Footer'
+import Modal from './components/Modal'
 import { supabase } from './lib/supabase'
 import './App.css'
 
@@ -10,6 +11,7 @@ function App() {
   const [posts, setPosts] = useState([])
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState(null)
+  const [modalAbierto, setModalAbierto] = useState(false)
 
   // Al montar el componente, traemos los posts de la base de datos.
   useEffect(() => {
@@ -64,29 +66,45 @@ function App() {
 
     if (errorInsert) throw errorInsert
 
-    // 4. Añadirlo arriba del feed.
+    // 4. Añadirlo arriba del feed y cerrar el modal.
     setPosts((anteriores) => [nuevoPost, ...anteriores])
+    setModalAbierto(false)
   }
 
   return (
     <>
       <Menu />
-      <main className="contenido">
-        <PostForm onPublicar={agregarPost} />
 
+      <main className="contenido">
         {error && <p className="error">{error}</p>}
 
         {cargando ? (
           <p className="vacio">Cargando publicaciones...</p>
         ) : posts.length === 0 ? (
-          <p className="vacio">Todavía no hay publicaciones. ¡Sube la primera!</p>
+          <p className="vacio">
+            Todavía no hay publicaciones. Pulsa el botón + para subir la primera.
+          </p>
         ) : (
           posts.map((post) => (
             <Post key={post.id} texto={post.texto} imagen={post.imagen_url} />
           ))
         )}
       </main>
+
       <Footer />
+
+      <button
+        type="button"
+        className="fab"
+        onClick={() => setModalAbierto(true)}
+        aria-label="Nueva publicación"
+      >
+        +
+      </button>
+
+      <Modal abierto={modalAbierto} onCerrar={() => setModalAbierto(false)}>
+        <PostForm onPublicar={agregarPost} />
+      </Modal>
     </>
   )
 }
