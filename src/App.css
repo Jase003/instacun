@@ -12,7 +12,7 @@ p {
   position: sticky;
   top: 0;
   display: flex;
-  justify-content: space-between;
+  justify-content: justify-center;
   align-items: center;
   padding: 14px 24px;
   background: #151823;
@@ -87,15 +87,16 @@ hr {
 Estilos para los botones de los posts
 */
 
-
-.buttons{
+.buttons {
   display: flex;
-  justify-content:flex-start;
+  justify-content: flex-start;
   width: 100%;
   gap: 10px;
 }
 
-.like-button, .share-button, .comment-button {
+.like-button,
+.share-button,
+.comment-button {
   background-color: #646cff;
   color: #ffffff;
   border: none;
@@ -103,7 +104,6 @@ Estilos para los botones de los posts
   border-radius: 4px;
   cursor: pointer;
 }
-
 
 /*
 Zona de comentarios
@@ -203,7 +203,6 @@ Formulario para publicar
   text-align: center;
 }
 
-
 .campo-archivo {
   display: flex;
   flex-direction: column;
@@ -232,7 +231,9 @@ Boton flotante (+)
   place-items: center;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   z-index: 20;
-  transition: transform 0.15s ease, background 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
 }
 
 .fab:hover {
@@ -290,4 +291,3 @@ Modal
 .modal-cerrar:hover {
   background: #3a4152;
 }
-
