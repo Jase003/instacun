@@ -45,13 +45,92 @@ p {
 }
 
 .pie-pagina {
-  /* position: fixed;
-  bottom: 0; */
   width: 100%;
+  margin-top: 48px;
   background-color: #151823;
+  border-top: 1px solid #2a2f3d;
+  color: #9aa3b8;
+}
+
+.pie-contenido {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 24px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.pie-bloque {
+  flex: 1 1 220px;
+  min-width: 200px;
+}
+
+.pie-bloque h3 {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9aa3b8;
+}
+
+.pie-bloque ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pie-bloque li,
+.pie-bloque p {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
   color: #c3c9d9;
+}
+
+.pie-logo {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #646cff;
+}
+
+.pie-descripcion {
+  margin-bottom: 10px;
+}
+
+.pie-bloque .pie-meta {
+  font-size: 0.85rem;
+  color: #9aa3b8;
+}
+
+.pie-enlaces {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.pie-enlaces a {
+  color: #646cff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pie-enlaces a:hover {
+  text-decoration: underline;
+}
+
+.pie-legal {
+  border-top: 1px solid #2a2f3d;
+  padding: 16px 24px;
   text-align: center;
-  padding: 10px 0;
+}
+
+.pie-legal p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #9aa3b8;
 }
 
 .post {

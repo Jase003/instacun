@@ -10,7 +10,14 @@ body {
   line-height: 1.6;
 }
 
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 .contenido {
+  flex: 1;
   max-width: 80vw;
   margin: 0 auto;
   padding: 40px 24px;
