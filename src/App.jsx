@@ -1,16 +1,70 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Menu from './components/Menu'
 import PostForm from './components/PostForm'
 import Post from './components/Post'
 import Footer from './components/Footer'
+import { supabase } from './lib/supabase'
 import './App.css'
 
 function App() {
-  // La lista de posts vive aquí: es el dato que comparten el formulario y el feed.
   const [posts, setPosts] = useState([])
+  const [cargando, setCargando] = useState(true)
+  const [error, setError] = useState(null)
 
-  function agregarPost(nuevoPost) {
-    // Crear un array NUEVO, no modificar el anterior.
+  // Al montar el componente, traemos los posts de la base de datos.
+  useEffect(() => {
+    let activo = true
+
+    async function cargarPosts() {
+      const { data, error } = await supabase
+        .from('posts')
+        .select('*')
+        .order('created_at', { ascending: false })
+
+      if (!activo) return
+
+      if (error) {
+        console.error(error)
+        setError('No se pudieron cargar las publicaciones.')
+      } else {
+        setPosts(data)
+      }
+      setCargando(false)
+    }
+
+    cargarPosts()
+
+    return () => {
+      activo = false
+    }
+  }, [])
+
+  async function agregarPost(archivo, texto) {
+    // 1. Subir la imagen al Storage con un nombre único.
+    const extension = archivo.name.split('.').pop()
+    const ruta = `${crypto.randomUUID()}.${extension}`
+
+    const { error: errorSubida } = await supabase.storage
+      .from('posts')
+      .upload(ruta, archivo)
+
+    if (errorSubida) throw errorSubida
+
+    // 2. Obtener la URL pública de esa imagen.
+    const { data: archivoPublico } = supabase.storage
+      .from('posts')
+      .getPublicUrl(ruta)
+
+    // 3. Guardar la fila en la tabla con la URL.
+    const { data: nuevoPost, error: errorInsert } = await supabase
+      .from('posts')
+      .insert({ texto: texto, imagen_url: archivoPublico.publicUrl })
+      .select()
+      .single()
+
+    if (errorInsert) throw errorInsert
+
+    // 4. Añadirlo arriba del feed.
     setPosts((anteriores) => [nuevoPost, ...anteriores])
   }
 
@@ -20,11 +74,15 @@ function App() {
       <main className="contenido">
         <PostForm onPublicar={agregarPost} />
 
-        {posts.length === 0 ? (
+        {error && <p className="error">{error}</p>}
+
+        {cargando ? (
+          <p className="vacio">Cargando publicaciones...</p>
+        ) : posts.length === 0 ? (
           <p className="vacio">Todavía no hay publicaciones. ¡Sube la primera!</p>
         ) : (
           posts.map((post) => (
-            <Post key={post.id} texto={post.texto} imagen={post.imagen} />
+            <Post key={post.id} texto={post.texto} imagen={post.imagen_url} />
           ))
         )}
       </main>

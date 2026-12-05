@@ -2,31 +2,39 @@ import { useState } from 'react'
 
 function PostForm({ onPublicar }) {
   const [texto, setTexto] = useState('')
-  const [imagen, setImagen] = useState(null)
+  const [archivo, setArchivo] = useState(null)
+  const [preview, setPreview] = useState(null)
+  const [publicando, setPublicando] = useState(false)
+  const [error, setError] = useState(null)
 
   function manejarArchivo(evento) {
-    const archivo = evento.target.files[0]
-    if (!archivo) return
+    const elegido = evento.target.files[0]
+    if (!elegido) return
 
-    const lector = new FileReader()
-    lector.onload = () => setImagen(lector.result)
-    lector.readAsDataURL(archivo)
+    setArchivo(elegido)
+    setPreview(URL.createObjectURL(elegido))
+    setError(null)
   }
 
-  function manejarEnvio(evento) {
+  async function manejarEnvio(evento) {
     evento.preventDefault()
+    if (!archivo) return
 
-    if (!imagen) return
+    setPublicando(true)
+    setError(null)
 
-    onPublicar({
-      id: Date.now(),
-      texto: texto,
-      imagen: imagen,
-    })
-
-    setTexto('')
-    setImagen(null)
-    evento.target.reset()
+    try {
+      await onPublicar(archivo, texto)
+      setTexto('')
+      setArchivo(null)
+      setPreview(null)
+      evento.target.reset()
+    } catch (fallo) {
+      console.error(fallo)
+      setError('No se pudo publicar. Inténtalo de nuevo.')
+    } finally {
+      setPublicando(false)
+    }
   }
 
   return (
@@ -34,13 +42,11 @@ function PostForm({ onPublicar }) {
       <h2>Nueva publicación</h2>
 
       <label className="campo-archivo">
-        {imagen ? 'Cambiar imagen' : 'Elegir imagen'}
+        {preview ? 'Cambiar imagen' : 'Elegir imagen'}
         <input type="file" accept="image/*" onChange={manejarArchivo} />
       </label>
 
-      {imagen && (
-        <img src={imagen} alt="Vista previa" className="preview" />
-      )}
+      {preview && <img src={preview} alt="Vista previa" className="preview" />}
 
       <textarea
         className="comentarios"
@@ -49,8 +55,14 @@ function PostForm({ onPublicar }) {
         onChange={(evento) => setTexto(evento.target.value)}
       />
 
-      <button type="submit" className="like-button" disabled={!imagen}>
-        Publicar
+      {error && <p className="error">{error}</p>}
+
+      <button
+        type="submit"
+        className="like-button"
+        disabled={!archivo || publicando}
+      >
+        {publicando ? 'Publicando...' : 'Publicar'}
       </button>
     </form>
   )
