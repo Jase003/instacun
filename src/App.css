@@ -14,9 +14,10 @@ p {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 14px 24px;
+  /* padding: 14px 24px; */
   background: #151823;
   border-bottom: 1px solid #2a2f3d;
+  height: 80px;
 }
 
 .menu ul {
@@ -36,10 +37,11 @@ p {
   color: #ffffff;
 }
 
-.logo {
-  font-weight: 700;
+.img-logo {
+  /* font-weight: 700;
   color: #646cff;
-  font-size: 2.2rem;
+  font-size: 2.2rem; */
+  height: 100px;
 }
 
 .pie-pagina {
