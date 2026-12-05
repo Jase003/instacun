@@ -52,7 +52,7 @@ function Footer() {
       </div>
 
       <div className="pie-legal">
-        <p>© 2026 InstaCUN · CUN · Hecho con React y Supabase</p>
+        <p>© 2026 InstaCUN · CUN · Hecho con React, Supabase y Vercel</p>
       </div>
     </footer>
   )
