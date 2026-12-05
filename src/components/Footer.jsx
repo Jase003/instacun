@@ -1,9 +1,11 @@
+import Logo from './Logo'
+
 function Footer() {
   return (
     <footer className="pie-pagina">
       <div className="pie-contenido">
         <div className="pie-bloque">
-          <span className="pie-logo">InstaCUN</span>
+          <Logo className="pie-logo" />
           <p className="pie-descripcion">
             Red social de fotos sin registro de usuarios.
           </p>

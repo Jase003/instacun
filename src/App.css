@@ -90,10 +90,9 @@ p {
 
 .pie-logo {
   display: block;
-  margin-bottom: 8px;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #646cff;
+  height: 52px;
+  width: auto;
+  margin-bottom: 10px;
 }
 
 .pie-descripcion {
